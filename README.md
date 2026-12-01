@@ -4,6 +4,8 @@
 
 Odyssey is an AI travel planner. Describe a trip in everyday language and it brings together flight-status information, hotel research, and a tailored itinerary in a simple web app.
 
+**Live app:** [odyssey-zivo.onrender.com](https://odyssey-zivo.onrender.com/)
+
 ## What it does
 
 - Finds live flight-status information through AviationStack.

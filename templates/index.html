@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6fb">
+  <meta name="description" content="Turn a travel idea into a thoughtful plan with Odyssey.">
+  <title>Odyssey — Your personal AI trip planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Odyssey home">
+      <span class="brand-mark" aria-hidden="true"><img
+          src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/odysseus.svg" width="32" height="32" alt=""
+          decoding="async"></span>
+      <span>odyssey</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"
+      aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="#planner">Plan a trip</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#templates">Trip ideas</a>
+      <button class="nav-new-trip" type="button" data-new-trip>New trip</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy" data-reveal>
+        <h1 id="hero-title">Your personal<br>AI trip planner</h1>
+        <p>Tell Odyssey where you want to go. Bring flight information, hotel research and a thoughtful itinerary
+          together in one place.</p>
+      </div>
+
+      <section class="planner-section" id="planner" aria-label="Plan your trip">
+        <form class="trip-form" id="trip-form">
+          <label class="visually-hidden" for="trip-request">Describe the trip you have in mind</label>
+          <textarea id="trip-request" name="message" rows="2" maxlength="4000"
+            placeholder="A week in Kyoto with quiet neighbourhoods and great food…" required></textarea>
+          <div class="form-footer">
+            <p class="form-note">A destination, dates, pace or budget are all good places to start.</p>
+            <button class="submit-button make-map-button" id="submit-button" type="submit" aria-label="Create your plan"
+              disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                focusable="false">
+                <path
+                  d="M15.1825 15.6618L12.7926 22.2589C12.7332 22.4177 12.6267 22.5546 12.4875 22.6513C12.3483 22.7479 12.1829 22.7997 12.0135 22.7997C11.8441 22.7997 11.6788 22.7479 11.5395 22.6513C11.4003 22.5546 11.2939 22.4177 11.2345 22.2589L8.85775 15.6618C8.81466 15.5486 8.74745 15.4463 8.66079 15.3618C8.57413 15.2773 8.47012 15.2128 8.356 15.1726L1.76716 12.7797C1.6024 12.7264 1.45875 12.6223 1.35686 12.4821C1.25496 12.3419 1.20007 12.1731 1.20007 11.9997C1.20007 11.8264 1.25496 11.6575 1.35686 11.5173C1.45875 11.3772 1.6024 11.273 1.76716 11.2197L8.356 8.83999C8.46901 8.79685 8.57127 8.72955 8.65565 8.64279C8.74002 8.55602 8.80449 8.45188 8.84455 8.33761L11.2345 1.74055C11.2939 1.5817 11.4003 1.4448 11.5395 1.34815C11.6788 1.25149 11.8441 1.19971 12.0135 1.19971C12.1829 1.19971 12.3483 1.25149 12.4875 1.34815C12.6267 1.4448 12.7332 1.5817 12.7926 1.74055L15.1693 8.33761C15.2124 8.45077 15.2796 8.55315 15.3663 8.63763C15.4529 8.72212 15.5569 8.78666 15.6711 8.82677L22.2599 11.2197C22.4186 11.2792 22.5553 11.3857 22.6518 11.5251C22.7483 11.6645 22.8001 11.8301 22.8001 11.9997C22.8001 12.1693 22.7483 12.3349 22.6518 12.4743C22.5553 12.6137 22.4186 12.7202 22.2599 12.7797L15.6711 15.1594C15.558 15.2026 15.4558 15.2699 15.3714 15.3566C15.287 15.4434 15.2226 15.5475 15.1825 15.6618Z">
+                </path>
+              </svg>
+            </button>
+          </div>
+          <div class="prompt-examples" aria-label="Example trip ideas">
+            <span>Try an idea</span>
+            <button type="button" class="example-chip"
+              data-prompt="Plan 5 days in Kyoto in autumn, with quiet neighbourhoods, comfortable hotels, and a moderate budget.">A
+              slower week in Kyoto</button>
+            <button type="button" class="example-chip"
+              data-prompt="Plan 4 days in Singapore for two adults, with local food, gardens, and mid-range hotel suggestions.">Four
+              days in Singapore</button>
+          </div>
+        </form>
+        <div class="request-status" id="request-status" role="status" aria-live="polite" hidden><span
+            class="status-orbit" aria-hidden="true"></span><span id="status-message"></span></div>
+        <section class="error-panel" id="error-panel" aria-live="assertive" hidden>
+          <div>
+            <h3>We couldn’t complete that plan.</h3>
+            <p>Check your connection, then try again. Your trip request is still here.</p>
+          </div>
+          <button type="button" class="text-button" id="retry-button">Try again</button>
+        </section>
+      </section>
+
+      <div class="capability-list" aria-label="What Odyssey brings together">
+        <div class="capability"><span class="capability-icon icon-flight" aria-hidden="true"><svg viewBox="0 0 24 24">
+              <path d="m3 12 18-8-6 18-3.5-7.5L3 12Z"></path>
+              <path d="m11.5 14.5 4-4"></path>
+            </svg></span><span>Flight status</span></div>
+        <div class="capability"><span class="capability-icon icon-stay" aria-hidden="true"><svg viewBox="0 0 24 24">
+              <path d="M4 20V8l8-4 8 4v12"></path>
+              <path d="M8 20v-7h8v7M8 9h.01M12 9h.01M16 9h.01"></path>
+            </svg></span><span>Hotel research</span></div>
+        <div class="capability"><span class="capability-icon icon-plan" aria-hidden="true"><svg viewBox="0 0 24 24">
+              <path d="M5 4h14v16H5z"></path>
+              <path d="M8 8h8M8 12h8M8 16h5"></path>
+            </svg></span><span>Daily itinerary</span></div>
+      </div>
+    </section>
+
+    <section class="feature-section feature-one" aria-labelledby="dream-title">
+      <div class="feature-copy" data-reveal>
+        <h2 id="dream-title">Plan your dream trip.</h2>
+        <p>Start with a place, a season or a feeling. Odyssey turns those first thoughts into a clear starting point for
+          your journey.</p>
+        <a class="text-link" href="#planner">Use the trip planner <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 10h11m-4-4 4 4-4 4"></path>
+          </svg></a>
+      </div>
+      <div class="feature-visual itinerary-visual" data-reveal>
+        <div class="preview-window">
+          <div class="preview-topbar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>YOUR TRIP, AT A GLANCE</span>
+            <span class="preview-menu" aria-hidden="true">•••</span>
+          </div>
+          <div class="showcase-image-viewport showcase-image-viewport--mobile">
+            <img class="feature-image feature-image--mobile"
+              src="https://images.pexels.com/photos/7010203/pexels-photo-7010203.jpeg?auto=compress&dpr=1&h=750&w=1260"
+              alt="A toy airplane resting on a map" loading="lazy" decoding="async">
+          </div>
+          <p class="visual-caption">A considered itinerary, shaped around your trip.</p>
+
+        </div>
+    </section>
+
+    <section class="feature-section feature-two" aria-labelledby="research-title">
+      <div class="feature-visual route-visual" data-reveal>
+        <div class="route-board">
+          <div class="preview-topbar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>YOUR TRIP, AT A GLANCE</span>
+            <span class="preview-menu" aria-hidden="true">•••</span>
+          </div>
+          <div class="showcase-image-viewport showcase-image-viewport--mobile">
+            <img class="feature-image feature-image--mobile"
+              src="https://images.pexels.com/photos/8369435/pexels-photo-8369435.jpeg"
+              alt="Hand holding a toy airplane over a world map" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="feature-copy" data-reveal>
+        <h2 id="research-title">The details, in one place.</h2>
+        <p>Explore flight-status information, hotel suggestions and the day-by-day plan together. Keep the useful
+          details close while you decide what feels right.</p>
+        <a class="text-link" href="#how-it-works">See how it works <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 10h11m-4-4 4 4-4 4"></path>
+          </svg></a>
+      </div>
+    </section>
+
+    <section class="templates-section" id="templates" aria-labelledby="templates-title">
+      <div class="templates-heading" data-reveal>
+        <h2 id="templates-title">Start with a trip idea.</h2>
+        <p>Choose a direction. You can make it your own in the planner.</p>
+      </div>
+      <div class="template-grid">
+        <button class="template-card" type="button" data-reveal
+          data-prompt="Plan a first-time 5-day visit to Tokyo with local food, design, and a comfortable mid-range hotel.">
+          <span class="template-art art-tokyo" aria-hidden="true">
+            <img
+              src="https://images.pexels.com/photos/31258209/pexels-photo-31258209/free-photo-of-tokyo-tower-illuminated-at-night-cityscape.jpeg?auto=compress&dpr=1&h=750&w=1260"
+              alt="" loading="lazy" decoding="async"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+            <span class="art-map-label">TOKYO</span>
+          </span>
+          <span class="template-title">A first week in Tokyo</span>
+          <span class="template-caption">Food, neighbourhoods and a little discovery</span>
+        </button>
+
+        <button class="template-card" type="button" data-reveal
+          data-prompt="Plan a quiet 5-day autumn trip in Kyoto with gardens, temples, relaxed mornings, and a moderate budget.">
+          <span class="template-art art-kyoto" aria-hidden="true">
+            <img
+              src="https://images.pexels.com/photos/37943558/pexels-photo-37943558/free-photo-of-yasaka-pagoda-in-kyoto-at-sunset.jpeg?auto=compress&dpr=1&h=750&w=1260"
+              alt="" loading="lazy" decoding="async"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+            <span class="art-map-label">KYOTO</span>
+          </span>
+          <span class="template-title">Autumn in Kyoto</span>
+          <span class="template-caption">Gardens, old streets and slower days</span>
+        </button>
+
+        <button class="template-card" type="button" data-reveal
+          data-prompt="Plan a 4-day Singapore trip for two adults with hawker food, gardens, and mid-range hotel suggestions.">
+          <span class="template-art art-singapore" aria-hidden="true">
+            <img
+              src="https://images.pexels.com/photos/1907032/pexels-photo-1907032.jpeg?auto=compress&dpr=1&h=750&w=1260"
+              alt="" loading="lazy" decoding="async"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+            <span class="art-map-label">SINGAPORE</span>
+          </span>
+          <span class="template-title">Four days in Singapore</span>
+          <span class="template-caption">Gardens, good food and city walks</span>
+        </button>
+
+        <button class="template-card" type="button" data-reveal
+          data-prompt="Plan a 6-day trip through Portugal with coastal towns, scenic train routes, and locally owned hotels.">
+          <span class="template-art art-portugal" aria-hidden="true">
+            <img
+              src="https://images.pexels.com/photos/30243450/pexels-photo-30243450.jpeg?auto=compress&dpr=1&h=750&w=1260"
+              alt="" loading="lazy" decoding="async"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+            <span class="art-map-label">PORTUGAL</span>
+          </span>
+          <span class="template-title">A coastal Portugal route</span>
+          <span class="template-caption">Sea air, train rides and small towns</span>
+        </button>
+
+        <button class="template-card" type="button" data-reveal
+          data-prompt="Plan a 4-day Bangkok trip focused on street food, local markets, and an easy pace.">
+          <span class="template-art art-bangkok" aria-hidden="true">
+            <img
+              src="https://images.pexels.com/photos/19880901/pexels-photo-19880901/free-photo-of-downtown-with-skyscraper-in-bangkok.jpeg?auto=compress&dpr=1&h=750&w=1260"
+              alt="" loading="lazy" decoding="async"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+            <span class="art-map-label">BANGKOK</span>
+          </span>
+          <span class="template-title">A food-first Bangkok</span>
+          <span class="template-caption">Markets, street food and local finds</span>
+        </button>
+
+        <button class="template-card" type="button" data-reveal
+          data-prompt="Plan a relaxed 5-day family trip to Copenhagen with parks, easy transport, and family-friendly hotels.">
+          <span class="template-art art-copenhagen" aria-hidden="true">
+            <img
+              src="https://images.pexels.com/photos/27079190/pexels-photo-27079190/free-photo-of-copenhagen-city-hall.jpeg?auto=compress&dpr=1&h=750&w=1260"
+              alt="" loading="lazy" decoding="async"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+            <span class="art-map-label">COPENHAGEN</span>
+          </span>
+          <span class="template-title">A family week in Copenhagen</span>
+          <span class="template-caption">Parks, bakeries and easy days out</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="process-section" id="how-it-works" aria-labelledby="process-title">
+      <div class="process-heading" data-reveal>
+        <h2 id="process-title">A thoughtful place to begin.</h2>
+        <p>Keep the planning clear, while leaving the journey open to change.</p>
+      </div>
+      <div class="process-track">
+        <article class="process-step" data-reveal><span class="step-point" aria-hidden="true"></span>
+          <h3>Describe your trip</h3>
+          <p>Share your destination, timing, pace and budget — as much or as little as you know.</p>
+        </article>
+        <article class="process-step" data-reveal><span class="step-point" aria-hidden="true"></span>
+          <h3>Gather the details</h3>
+          <p>Odyssey brings together flight-status information and hotel research for your plans.</p>
+        </article>
+        <article class="process-step" data-reveal><span class="step-point" aria-hidden="true"></span>
+          <h3>Shape a daily plan</h3>
+          <p>Use the itinerary as a helpful starting point, then make the trip your own.</p>
+        </article>
+      </div>
+      <p class="process-caveat">Flight information is not a ticket price. Hotel suggestions are research only and do not
+        confirm a booking.</p>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div class="faq-intro" data-reveal>
+        <h2 id="faq-title">A few useful answers.</h2>
+        <p>What to expect when you start planning with Odyssey.</p>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details>
+          <summary>What can Odyssey help me plan?</summary>
+          <p>Describe a trip idea and Odyssey can organize available flight-status information, hotel research and an
+            itinerary into one plan.</p>
+        </details>
+        <details>
+          <summary>Does Odyssey book flights or hotels?</summary>
+          <p>No. Flight details are informational, hotel results are suggestions, and neither creates a booking or
+            reservation.</p>
+        </details>
+        <details>
+          <summary>What should I include in my trip request?</summary>
+          <p>A destination, dates or duration, who is travelling, your preferred pace and a budget are all useful. You
+            can also begin with only a place.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing-cta" data-reveal aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">A good trip starts with an idea.</h2>
+        <p>Give yours a little room to take shape.</p>
+      </div>
+      <a class="closing-button" href="#planner">Plan your trip <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4 10h11m-4-4 4 4-4 4"></path>
+        </svg></a>
+    </section>
+
+    <section class="folio-section" id="trip-folio" aria-labelledby="folio-title" hidden>
+      <div class="folio-topline">
+        <div>
+          <h2 id="folio-title">A plan to work from.</h2>
+        </div>
+        <div class="folio-actions"><button class="text-button" type="button" id="copy-plan">Copy plan</button><button
+            class="text-button" type="button" id="print-plan">Print / Save as PDF</button></div>
+      </div>
+      <p class="action-feedback" id="action-feedback" role="status" aria-live="polite"></p>
+      <article class="folio-answer" aria-labelledby="answer-title">
+        <h3 id="answer-title" class="visually-hidden">Odyssey’s travel plan</h3>
+        <p class="empty-answer-note" id="empty-answer-note" hidden>No complete summary came back, but any available
+          research notes are below.</p>
+        <div class="rich-text" id="answer-content"></div>
+      </article>
+      <div class="supporting-details" id="supporting-details">
+        <details class="result-detail" id="flight-detail" hidden>
+          <summary><span>Flight information</span><span class="detail-note">Live status may be limited; ticket fares may
+              not be available.</span></summary>
+          <div class="rich-text detail-content" id="flight-content"></div>
+        </details>
+        <details class="result-detail" id="hotel-detail" hidden>
+          <summary><span>Hotel suggestions</span><span class="detail-note">Research links only — not confirmed
+              reservations.</span></summary>
+          <div class="rich-text detail-content" id="hotel-content"></div>
+        </details>
+        <details class="result-detail" id="itinerary-detail" hidden>
+          <summary><span>Itinerary details</span><span class="detail-note">The full itinerary returned by
+              Odyssey.</span></summary>
+          <div class="rich-text detail-content" id="itinerary-content"></div>
+        </details>
+      </div>
+      <div class="folio-bottom">
+        <p>Flight details are status information, not ticket prices or booking availability.</p><button
+          class="new-trip-button" type="button" data-new-trip>Plan another trip</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top" aria-label="Odyssey, back to top"><span class="brand-mark"
+        aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/odysseus.svg"
+          width="32" height="32" alt="" decoding="async"></span><span>odyssey</span></a>
+    <p>Make a plan. Leave room for the journey.</p>
+    <a class="back-to-top" href="#top">Back to top</a>
+  </footer>
+</body>
+
+</html>

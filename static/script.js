@@ -1,10 +1,10 @@
 const form = document.querySelector("#trip-form");
 const requestField = document.querySelector("#trip-request");
 const submitButton = document.querySelector("#submit-button");
-const submitLabel = submitButton.querySelector(".submit-label");
 const requestStatus = document.querySelector("#request-status");
 const statusMessage = document.querySelector("#status-message");
 const errorPanel = document.querySelector("#error-panel");
+const errorMessage = errorPanel.querySelector("p");
 const folio = document.querySelector("#trip-folio");
 const answerContent = document.querySelector("#answer-content");
 const emptyAnswerNote = document.querySelector("#empty-answer-note");
@@ -89,7 +89,7 @@ function setPending(pending) {
   document.querySelectorAll(".example-chip").forEach((button) => {
     button.disabled = pending;
   });
-  submitLabel.textContent = pending ? "Putting it together" : "Create my plan";
+  submitButton.setAttribute("aria-label", pending ? "Creating your plan" : "Create your plan");
   requestStatus.hidden = !pending;
   statusMessage.textContent = pending ? "Putting your plan together. This may take a little while." : "";
   document.querySelector(".planner-section").setAttribute("aria-busy", String(pending));
@@ -132,7 +132,10 @@ async function submitRequest() {
     }
 
     if (!response.ok || !payload || payload.success !== true) {
-      throw new Error("The request was not successful.");
+      const apiError = payload && typeof payload.error === "string"
+        ? payload.error.trim()
+        : "";
+      throw new Error(apiError || `The request failed (${response.status}).`);
     }
 
     const plan = {
@@ -152,7 +155,10 @@ async function submitRequest() {
     renderPlan(plan);
     folio.hidden = false;
     folio.scrollIntoView({ behavior: "smooth", block: "start" });
-  } catch {
+  } catch (error) {
+    errorMessage.textContent = error instanceof Error && error.message
+      ? error.message
+      : "We couldn’t complete that plan. Check your connection and try again.";
     errorPanel.hidden = false;
   } finally {
     setPending(false);
@@ -353,3 +359,144 @@ function resetTrip() {
 }
 
 updateSubmitState();
+// Scroll-triggered entrances are progressive enhancement: content stays visible
+// if GSAP does not load, and reduced-motion users skip the animation layer.
+function initScrollMotion() {
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const header = document.querySelector(".site-header");
+  const hero = document.querySelector(".hero");
+  if (header && hero) {
+    gsap.fromTo(
+      header,
+      {
+        backgroundColor: "rgba(255, 255, 255, 0)",
+        borderBottomColor: "rgba(25, 23, 32, 0)",
+        boxShadow: "0 8px 28px rgba(25, 23, 32, 0)",
+        backdropFilter: "blur(0px) saturate(1)",
+      },
+      {
+        backgroundColor: "rgba(255, 255, 255, 0.30)",
+        borderBottomColor: "rgba(25, 23, 32, 0.09)",
+        boxShadow: "0 8px 28px rgba(25, 23, 32, 0.1)",
+        backdropFilter: "blur(8px) saturate(1)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "top top-=104",
+          scrub: 0.5,
+        },
+      }
+    );
+  }
+
+  const media = gsap.matchMedia();
+
+  media.add("(prefers-reduced-motion: no-preference)", () => {
+    const context = gsap.context(() => {
+      const revealText = gsap.utils.toArray(
+        ".feature-copy[data-reveal], .templates-heading[data-reveal], .process-heading[data-reveal], .faq-intro[data-reveal], .faq-list[data-reveal], .closing-cta[data-reveal]"
+      );
+
+      revealText.forEach((element) => {
+        ScrollTrigger.create({
+          trigger: element,
+          start: "top 84%",
+          once: true,
+          onEnter: () => {
+            gsap.fromTo(
+              element,
+              { y: 18, autoAlpha: 0, filter: "blur(3px)" },
+              {
+                y: 0,
+                autoAlpha: 1,
+                filter: "blur(0px)",
+                duration: 0.72,
+                ease: "power3.out",
+                clearProps: "filter,opacity,transform",
+              }
+            );
+          },
+        });
+      });
+
+      gsap.utils.toArray(".feature-visual[data-reveal]").forEach((element) => {
+        ScrollTrigger.create({
+          trigger: element,
+          start: "top 82%",
+          once: true,
+          onEnter: () => {
+            gsap.fromTo(
+              element,
+              { y: 16, scale: 0.985, autoAlpha: 0 },
+              {
+                y: 0,
+                scale: 1,
+                autoAlpha: 1,
+                duration: 0.9,
+                ease: "power3.out",
+                clearProps: "all",
+              }
+            );
+          },
+        });
+      });
+
+      const templateGrid = document.querySelector(".template-grid");
+      const templateCards = gsap.utils.toArray(".template-card[data-reveal]");
+      if (templateGrid && templateCards.length) {
+        ScrollTrigger.create({
+          trigger: templateGrid,
+          start: "top 82%",
+          once: true,
+          onEnter: () => {
+            gsap.fromTo(
+              templateCards,
+              { y: 15, autoAlpha: 0 },
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.62,
+                stagger: 0.075,
+                ease: "power3.out",
+                clearProps: "all",
+              }
+            );
+          },
+        });
+      }
+
+      const processSteps = gsap.utils.toArray(".process-step[data-reveal]");
+      if (processSteps.length) {
+        ScrollTrigger.create({
+          trigger: ".process-track",
+          start: "top 82%",
+          once: true,
+          onEnter: () => {
+            gsap.fromTo(
+              processSteps,
+              { y: 12, autoAlpha: 0 },
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.58,
+                stagger: 0.1,
+                ease: "power3.out",
+                clearProps: "all",
+              }
+            );
+          },
+        });
+      }
+    }, document.body);
+
+    return () => context.revert();
+  });
+
+  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+}
+
+initScrollMotion();
